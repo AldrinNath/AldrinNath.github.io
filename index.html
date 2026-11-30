@@ -69,6 +69,8 @@ nav ul a:hover{color:var(--text)}
 .hl-media{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
 .hl-media figure{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
 .hl-media .m{height:240px}
+.hl-media.irc{grid-template-columns:1.6fr 1fr}
+.hl-media.irc .m{height:300px}
 .focus-arc{object-position:50% 45%}
 .hl-media figcaption{padding:12px 14px}
 .hl-media figcaption b{display:block;font-size:14px}
@@ -135,6 +137,7 @@ nav ul a:hover{color:var(--text)}
   .skills{grid-template-columns:1fr}
   .hl-media{grid-template-columns:1fr 1fr}
   .hl-media figure:first-child{grid-column:span 2}
+  .hl-media.irc figure:first-child{grid-column:auto}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -189,7 +192,6 @@ nav ul a:hover{color:var(--text)}
   <div class="hl-media irc">
     <figure><div class="m"><img src="assets/irc2026-team.jpg" alt="Team Vicharaka with the rover at IRC 2026"></div><figcaption><b>Team Vicharaka at IRC 2026</b><span>With our 2025-generation rover, in Manipal</span></figcaption></figure>
     <figure><div class="m"><img src="assets/irc2026-rankings.jpg" alt="IRC 2026 rankings with Vicharaka 15th" style="object-position:50% 55%"></div><figcaption><b>Final rankings</b><span>Vicharaka: 15th, 250.5 points</span></figcaption></figure>
-    <figure><div class="m"><img src="assets/rover.jpg" alt="VYOMA, Team Vicharaka's new four-wheel rover"></div><figcaption><b>VYOMA, our new rover</b><span>A new four-wheel platform built after IRC 2026</span></figcaption></figure>
   </div>
 </div></section>
 
