@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldrin Nath · Portfolio</title>
+<meta name="description" content="Aldrin Nath: embedded systems, power electronics and flying machines. Projects from IISc: a swashplateless helicopter, an IRC Mars rover, a micro drone, a 6-DOF arm, and musical plasma arcs.">
+<meta property="og:title" content="Aldrin Nath · Portfolio">
+<meta property="og:description" content="Embedded systems, power electronics and flying machines. IISc Bengaluru.">
+<meta property="og:image" content="https://aldrinnath.github.io/assets/heli-side.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M36 6 16 36h14l-4 22 22-32H34z' fill='%2338d9c0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e12; --bg-2:#10151b; --card:#141a21; --card-2:#18202a;
+  --line:#232c37; --text:#e6ebf0; --muted:#9aa6b2; --dim:#6d7884;
+  --accent:#38d9c0; --accent-ink:#04201b; --accent-soft:rgba(56,217,192,.12);
+  --warm:#ffb454;
+  --radius:16px; --max:1120px;
+  --head:'Space Grotesk', Inter, system-ui, sans-serif;
+  --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.band{padding:72px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lede{color:var(--muted);max-width:640px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,14,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--head);font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding-top:64px;background:radial-gradient(900px 400px at 15% -10%,rgba(56,217,192,.10),transparent 70%)}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:700}
+.role{font-family:var(--head);font-size:clamp(18px,2.4vw,24px);color:var(--accent);margin:10px 0 18px;font-weight:600}
+.hero p.lede{font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn svg{width:16px;height:16px;fill:currentColor}
+
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.tile.big{grid-row:span 2}
+.tile.light img{object-fit:contain;background:#f4f5f6;padding:8px}
+.tile img{transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.chip{position:absolute;left:12px;bottom:12px;background:rgba(8,10,13,.78);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+
+/* highlight */
+.hl{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:32px}
+.big-num{font-family:var(--head);font-weight:700;font-size:clamp(96px,14vw,150px);line-height:.85;background:linear-gradient(180deg,#fff,#7d8a96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl h2{margin-bottom:8px}
+.hl-media{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.hl-media figure{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hl-media .m{height:240px}
+.focus-arc{object-position:50% 45%}
+.hl-media figcaption{padding:12px 14px}
+.hl-media figcaption b{display:block;font-size:14px}
+.hl-media figcaption span{font-size:13px;color:var(--muted)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3a4654;transform:translateY(-2px)}
+.card.wide{grid-column:span 2}
+.media{position:relative;aspect-ratio:16/10;background:var(--card-2);overflow:hidden}
+.card.wide .media{aspect-ratio:16/8}
+.media.light img{object-fit:contain;background:#f4f5f6}
+.badge{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(8,10,13,.8);color:#fff;backdrop-filter:blur(6px)}
+.badge.acc{background:var(--accent);color:var(--accent-ink)}
+.badge.warm{background:var(--warm);color:#2a1700}
+.inset{position:absolute;right:12px;bottom:12px;width:34%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.inset span{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:600;padding:4px 8px;background:rgba(8,10,13,.75);color:#fff}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px;flex:1}
+.card p b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:#c3ccd5;background:var(--bg-2)}
+.more{margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.more:after{content:" →"}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.skill{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:var(--radius);padding:20px}
+.skill h3{font-size:19px;margin-bottom:12px}
+.skill ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:14.5px}
+.skill li{padding-left:16px;position:relative}
+.skill li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* footer */
+.foot{background:var(--bg-2);border-bottom:0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot h2{margin:0}
+.foot .btns{margin:0}
+.credit{color:var(--dim);font-size:13px;padding:22px 0 30px;text-align:center}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+  .skills{grid-template-columns:1fr}
+  .hl-media{grid-template-columns:1fr 1fr}
+  .hl-media figure:first-child{grid-column:span 2}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .band{padding:52px 0}
+  nav ul{display:none}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:220px 140px 140px}
+  .tile.big{grid-column:span 2;grid-row:auto}
+  .hl{grid-template-columns:1fr;gap:8px}
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .card.wide .media{aspect-ratio:16/10}
+  .hl-media{grid-template-columns:1fr}
+  .hl-media figure:first-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>Aldrin Nath</a>
+  <ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <h1>Aldrin Nath</h1>
+  <div class="role">Embedded Systems · Power Electronics · Flying Machines</div>
+  <p class="lede">Undergraduate at the Indian Institute of Science, Bengaluru, Technical Lead of Team Vicharaka's rover for the International Rover Challenge, and coordinator of Club Vicharaka, IISc's robotics club. I design the PCBs, write the firmware, model the dynamics and tune the controllers, from a helicopter with no swashplate to a 60 kV arc that plays music.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See projects</a>
+    <a class="btn" href="https://github.com/AldrinNath"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+    <a class="btn" href="https://www.youtube.com/@aldrinnath"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>YouTube</a>
+  </div>
+
+  <div class="mosaic">
+    <a class="tile big" href="#heli"><img src="assets/heli-side.jpg" alt="Swashplateless helicopter, side view"><span class="chip">Swashplateless helicopter</span></a>
+    <a class="tile" href="#rover"><img src="assets/rover.jpg" alt="Team Vicharaka IRC rover"><span class="chip">IRC rover</span></a>
+    <a class="tile light" href="#drone"><img src="assets/microdrone.jpg" alt="MicroDrone quadcopter"><span class="chip">MicroDrone</span></a>
+    <a class="tile" href="#flame"><img src="assets/flame-arc.jpg" alt="Plasma arc between electrodes"><span class="chip">Singing flame</span></a>
+    <a class="tile" href="#tesla"><img src="assets/tesla-coil.jpg" alt="Musical Tesla coil sparking"><span class="chip">Musical Tesla coil</span></a>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="hl">
+    <div class="big-num">2</div>
+    <div>
+      <h2>actuators. That's all it needs to hover.</h2>
+      <p class="lede">A single-rotor helicopter with <b>no swashplate</b>. Roll and pitch come from pulsing the main motor once per revolution, timed to a magnetic encoder, while passive 45° hinges turn that into cyclic blade pitch. It went from bench rig to stable hover.</p>
+    </div>
+  </div>
+  <div class="hl-media">
+    <figure><div class="m"><video src="assets/heli-hover.mp4" poster="assets/heli-hover.jpg" autoplay muted loop playsinline aria-label="Helicopter hovering indoors"></video></div><figcaption><b>Stable hover</b><span>Indoor flight with only the main and tail motors</span></figcaption></figure>
+    <figure><div class="m"><img src="assets/heli-stand.jpg" alt="Main rotor on a single-axis test stand"></div><figcaption><b>Rotor test stand</b><span>Phase sweeps and the first closed-loop roll</span></figcaption></figure>
+    <figure><div class="m"><img src="assets/heli-rig.jpg" alt="Helicopter on a roll gimbal rig"></div><figcaption><b>Roll rig</b><span>Attitude tuning before free flight</span></figcaption></figure>
+  </div>
+</div></section>
+
+<main class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede">Each one spans hardware, firmware and analysis. Click a card for the code, design files and write-up on GitHub.</p>
+
+  <div class="grid">
+
+    <a class="card wide" id="heli" href="https://github.com/AldrinNath/swashplateless-helicopter">
+      <div class="media"><video src="assets/heli-hover.mp4" poster="assets/heli-hover.jpg" autoplay muted loop playsinline aria-label="Helicopter hovering"></video><span class="badge acc">Video</span>
+        <div class="inset"><img src="assets/heli-gui.jpg" alt="Ground station GUI"><span>Python ground station</span></div></div>
+      <div class="body">
+        <h3>Swashplateless Helicopter</h3>
+        <p>Cyclic control from <b>1/rev torque modulation</b> of the main motor. A Teensy 4.1 runs a 4 kHz DShot interrupt locked to an AS5047P encoder and a 1 kHz attitude, yaw and RPM-governor loop, with optical-flow + ToF altitude hold through an EKF. Tuned using phase sweeps, chirp and step identification in MATLAB, plus a Python ground station for live telemetry.</p>
+        <div class="tags"><span>Teensy 4.1</span><span>DShot</span><span>System ID</span><span>EKF</span><span>MATLAB</span><span>Python GUI</span></div>
+        <span class="more">Code &amp; report</span>
+      </div>
+    </a>
+
+    <a class="card" id="drone" href="https://github.com/AldrinNath/microdrone">
+      <div class="media light"><img src="assets/microdrone.jpg" alt="MicroDrone V2.0"><span class="badge warm">Designed by me</span></div>
+      <div class="body">
+        <h3>MicroDrone V2.0</h3>
+        <p>A palm-sized quad on my own <b>4-layer ESP32-S3 flight controller</b>: MPU-6050, MS5611 barometer, HMC5883L compass, MOSFET motor drivers and a 1S boost supply.</p>
+        <div class="tags"><span>KiCad</span><span>ESP32-S3</span><span>4-layer PCB</span></div>
+        <span class="more">KiCad files</span>
+      </div>
+    </a>
+
+    <a class="card" id="rover" href="https://github.com/AldrinNath/irc-rover">
+      <div class="media"><img src="assets/rover.jpg" alt="IRC rover"><span class="badge acc">Technical Lead</span></div>
+      <div class="body">
+        <h3>IRC Mars Rover</h3>
+        <p>Team Vicharaka's rover for the International Rover Challenge: a four-wheel, independently steered rocker. I did the <b>chassis and assembly CAD</b> and the <b>power and motor-drive electronics</b>.</p>
+        <div class="tags"><span>Rocker suspension</span><span>SOLIDWORKS</span><span>ROS 2</span></div>
+        <span class="more">Rover write-up</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://github.com/AldrinNath/6dof-robotic-arm">
+      <div class="media"><img src="assets/arm-cad.jpg" alt="6-DOF robotic arm CAD"><span class="badge">Team project</span>
+        <div class="inset"><img src="assets/arm-rover.jpg" alt="Arm mounted on the rover"><span>On the rover</span></div></div>
+      <div class="body">
+        <h3>6-DOF Robotic Arm</h3>
+        <p>The rover's manipulator: <b>10 kg at 1.2 m reach</b>, with harmonic-drive steppers, absolute encoders and IK on a Jetson that sends joint targets to an STM32 over CAN.</p>
+        <div class="tags"><span>Harmonic drives</span><span>Ansys FEA</span><span>IK</span></div>
+        <span class="more">Arm specs</span>
+      </div>
+    </a>
+
+    <a class="card" id="flame" href="https://github.com/AldrinNath/singing-flame">
+      <div class="media"><img class="focus-arc" src="assets/flame-arc.jpg" alt="Musical plasma arc"><span class="badge warm">IPT 2025</span></div>
+      <div class="body">
+        <h3>Singing Flame</h3>
+        <p>A <b>60–75 kV plasma arc that plays music</b>. A ZVS driver and flyback run at 60 kHz, with audio injected through a transformer. I modelled it from Joule heating to monopole radiation, simulated it in LTspice and COMSOL, and measured its response.</p>
+        <div class="tags"><span>ZVS driver</span><span>Plasma acoustics</span><span>COMSOL</span></div>
+        <span class="more">Physics &amp; results</span>
+      </div>
+    </a>
+
+    <a class="card" id="tesla" href="https://github.com/AldrinNath/musical-tesla-coil">
+      <div class="media"><video src="assets/tesla-coil.mp4" poster="assets/tesla-coil.jpg" autoplay muted loop playsinline aria-label="Tesla coil sparking in time with music"></video><span class="badge acc">Video</span></div>
+      <div class="body">
+        <h3>Musical Tesla Coil</h3>
+        <p>A Tesla coil gated by an <b>audio-rate interrupter with duty-cycle modulation</b>, fed straight from a laptop's headphone jack, so the sparks play the song.</p>
+        <div class="tags"><span>High voltage</span><span>Interrupter</span><span>Audio</span></div>
+        <span class="more">Watch with sound</span>
+      </div>
+    </a>
+
+    <a class="card wide" href="https://github.com/AldrinNath/irc-rover#electrical-system">
+      <div class="media"><img src="assets/rover-pcbs.jpg" alt="Rover power distribution and driver PCBs"><span class="badge acc">My design</span></div>
+      <div class="body">
+        <h3>Rover Power &amp; Motor Drivers</h3>
+        <p>The rover's electrical backbone. I planned the main power distribution from an <b>18 V 5S, 453 Wh pack</b> through an energy logger, kill switch and protection board, with <b>5 / 12 / 18 V rails</b>, a fuse and power monitor per module, and remote shut-off. I designed the <b>motor driver boards</b> for the wheel motors and steering and arm steppers, commanded over CAN FD, and wired the rover.</p>
+        <div class="tags"><span>Power distribution</span><span>Motor drivers</span><span>CAN FD</span><span>STM32</span><span>Wiring harness</span></div>
+        <span class="more">Electrical architecture</span>
+      </div>
+    </a>
+
+  </div>
+</div></main>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Hardware, end to end</h2>
+  <p class="lede">From the schematic, to the controller gains, to the machine flying on the bench.</p>
+  <div class="skills">
+    <div class="skill"><h3>Electronics &amp; Power</h3><ul>
+      <li>Custom PCBs in KiCad, up to 4 layers</li>
+      <li>Power distribution, motor drivers, DC-DC</li>
+      <li>High voltage: ZVS, flyback, Tesla coils</li>
+      <li>LTspice simulation, bring-up and debugging</li>
+    </ul></div>
+    <div class="skill"><h3>Firmware &amp; Control</h3><ul>
+      <li>C/C++ on Teensy, ESP32, STM32, Arduino</li>
+      <li>DShot, SPI, I²C, CAN FD, real-time ISRs</li>
+      <li>Cascaded PID, EKF, RPM governors</li>
+      <li>System ID in MATLAB, Python tools and GUIs</li>
+    </ul></div>
+    <div class="skill"><h3>Mechanical &amp; Analysis</h3><ul>
+      <li>SOLIDWORKS: chassis, assemblies, mechanisms</li>
+      <li>Test rigs and stands for safe tuning</li>
+      <li>COMSOL acoustics, physical modelling</li>
+      <li>Fabrication and integrating electronics</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer class="band foot" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's build something</h2>
+    <p class="lede" style="margin-top:6px">Internships, research and collaborations are all welcome.</p>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/AldrinNath">GitHub</a>
+    <a class="btn" href="https://www.youtube.com/@aldrinnath">YouTube</a>
+    <a class="btn" href="https://www.instagram.com/mosfet2415/">Instagram</a>
+  </div>
+</div></footer>
+<div class="credit">© 2026 Aldrin Nath · IISc Bengaluru</div>
+
+</body>
+</html>
